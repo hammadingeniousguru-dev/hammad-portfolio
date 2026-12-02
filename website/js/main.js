@@ -23,8 +23,6 @@
       desc: 'An illustrated seascape — a boat riding into the sunset while the headline types itself onto the horizon.' },
     scene3: { src: 'assets/video/scene3.mp4', poster: 'assets/poster/scene3.jpg', cat: 'Motion Graphics · 00:15', title: 'Angie Hall — Feel the Rhythm',
       desc: 'Artist promo: an illustrated portrait framed by animated music notes and audio waveforms.' },
-    rig3d: { src: 'assets/video/rig3d.mp4', poster: 'assets/poster/rig3d.jpg', cat: '3D · Blender · 00:45', title: 'Facial Rig Review — Eyes & Mouth',
-      desc: 'Viewport capture from Blender testing the eye and mouth controls of the anime character before final renders.' },
     blockbuster: { src: 'assets/video/ex-blockbuster.mp4', poster: 'assets/poster/ex-blockbuster.jpg', cat: "Video Essay · 05:24", title: "Blockbuster vs Netflix",
       desc: "Long-form YouTube documentary on how Blockbuster turned down Netflix and went bankrupt — archival footage, newspaper headlines, AI-styled re-enactments and sound design cut into a five-minute story." },
     genetic: { src: 'assets/video/ex-genetic.mp4', poster: 'assets/poster/ex-genetic.jpg', cat: "Character Explainer · 01:00", title: "How Genetic Diseases Happen",
@@ -59,29 +57,6 @@
       desc: "Corporate presentation turned into motion: diagrams, data visuals and slide transitions explaining AI-powered supply chain planning." }
   };
   const FILM_ORDER = Object.keys(FILMS);
-
-  const VTUBERS = [
-    { id: 'tara', name: 'Tara', file: 'tara st character.model3.json', params: 57, phys: 10, expCount: 6,
-      desc: 'Streetwear idol with a full toggle kit — pop out cat ears, switch to cat or star eyes, or take the jacket off.',
-      exps: ['angry', 'cat-ear', 'cat-eye', 'jacket', 'scared', 'star-eye'],
-      notes: '<b>Expressions</b> angry · scared<br><b>Toggles</b> cat ears · cat eyes · star eyes · jacket' },
-    { id: 'deth-dragon', name: 'Deth Dragon', file: 'deth dragon 2-01.model3.json', params: 55, phys: 7, expCount: 8,
-      desc: 'Dragon-boy streamer whose wings, fire and glasses can all be switched on live.',
-      exps: ['angry', 'glasses', 'wings'],
-      notes: '<b>Expressions</b> angry · love · scared<br><b>Toggles</b> wings · wings fire · fire · glasses<br><b>Motion</b> fire' },
-    { id: 'ember', name: 'Ember', file: 'ember live2d vtuber.model3.json', params: 52, phys: 5, expCount: 5,
-      desc: 'Fire-wolf pup with a glowing chest flame, burning ears and a crying motion.',
-      exps: ['happy', 'sad', 'angry', 'fire-off'],
-      notes: '<b>Expressions</b> happy · sad · angry · cry<br><b>Toggle</b> fire off<br><b>Motions</b> ear fire · tears' },
-    { id: 'pop', name: 'Pop', file: 'pop character vtuber main.model3.json', params: 27, phys: 3, expCount: 4,
-      desc: 'Podcast-desk persona with a boom mic, built for big, readable reactions.',
-      exps: ['happy', 'shocked', 'scared', 'angry'],
-      notes: '<b>Expressions</b> happy · shocked · scared · angry' },
-    { id: 'kore', name: 'Kore', file: 'kore chibi model.model3.json', params: 30, phys: 6, expCount: 0,
-      desc: 'Chibi vampire princess. Twelve part groups and six physics groups keep the twin buns, braid and dress bouncing.',
-      exps: [],
-      notes: '<b>Rig</b> idle + face tracking · 12 part groups' }
-  ];
 
   /* ───────── Utilities ───────── */
   const clock = () => {
@@ -285,7 +260,7 @@
   /* ───────── Hero ───────── */
   const initHero = () => {
     // rotating word
-    const words = ['move', 'talk', 'sell', 'breathe', 'pop', 'dance'];
+    const words = ['move', 'click', 'sell', 'land', 'pop', 'flow'];
     const rot = $('.rot-word');
     let i = 0;
     setInterval(() => {
@@ -351,8 +326,6 @@
     ScrollTrigger.batch('.ex-grid .card', { start: 'top 88%', once: true, onEnter: b => gsap.from(b, { y: 70, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out' }) });
     gsap.from('.phone', { y: 120, opacity: 0, rotation: (i) => [-6, 0, 6][i], duration: 1.2, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.phones', start: 'top 80%' } });
     gsap.from('.tool', { y: 60, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.tools', start: 'top 85%' } });
-    gsap.from('.obs > *', { y: 60, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.obs', start: 'top 80%' } });
-    gsap.from('.lab > *', { y: 60, opacity: 0, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.lab', start: 'top 80%' } });
     gsap.from('.about-photo', { scale: .85, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.about', start: 'top 70%' } });
     // contact title
     gsap.from('.contact-title .word', { yPercent: 115, duration: 1.2, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 70%' } });
@@ -472,112 +445,6 @@
   /* stop any sound sources when the lightbox opens */
   const pauseBackground = () => {
     resetPhones();
-    const ov = $('.obs-video'); if (ov && !ov.muted) { ov.muted = true; setMuteUI(false); }
-  };
-
-  /* ───────── VTuber Lab ───────── */
-  const initLab = () => {
-    const list = $('.model-list'), keys = $('.hotkeys');
-    const vids = $$('.vt-video'), state = $('.vt-state'), file = $('.monitor-file');
-    let current = null, activeExp = 'idle', token = 0, labVisible = false;
-
-    list.innerHTML = VTUBERS.map((m, i) => `<button class="model" role="tab" aria-selected="false" data-i="${i}" data-cursor="Load"><img src="assets/vtuber/${m.id}/full.webp" alt="" loading="lazy"><span>${m.name}</span></button>`).join('');
-
-    const play = (src, label) => {
-      const my = ++token;
-      const front = vids.find(v => v.classList.contains('is-on'));
-      const back = vids.find(v => v !== front);
-      back.src = src; back.currentTime = 0;
-      const swap = () => {
-        if (my !== token) return;
-        back.classList.add('is-on'); front.classList.remove('is-on');
-        setTimeout(() => { if (my === token) front.pause(); }, 500);
-      };
-      back.addEventListener('playing', swap, { once: true });
-      if (labVisible) safePlay(back); else back.addEventListener('loadeddata', swap, { once: true });
-      state.textContent = '● ' + label.replace('-', ' ');
-      if (hasGsap && !reduce) gsap.fromTo(state, { scale: 1.25 }, { scale: 1, duration: .5, ease: 'back.out(3)' });
-    };
-
-    const setExp = exp => {
-      activeExp = exp;
-      const m = VTUBERS[current];
-      play(`assets/vtuber/${m.id}/${exp === 'idle' ? 'idle' : 'exp-' + exp}.mp4`, exp);
-      $$('.hotkey', keys).forEach(k => k.classList.toggle('is-active', k.dataset.exp === exp));
-    };
-
-    const load = i => {
-      if (i === current) return;
-      current = i;
-      const m = VTUBERS[i];
-      $$('.model', list).forEach((b, k) => { b.classList.toggle('is-active', k === i); b.setAttribute('aria-selected', String(k === i)); });
-      file.textContent = m.file;
-      $('.model-name').textContent = m.name;
-      $('.model-desc').textContent = m.desc;
-      $('.model-toggles').innerHTML = m.notes;
-      const nums = [[$('.ms-params'), m.params], [$('.ms-phys'), m.phys], [$('.ms-exp'), m.expCount]];
-      nums.forEach(([el, val]) => {
-        if (!hasGsap || reduce) { el.textContent = val; return; }
-        const o = { v: +el.textContent || 0 };
-        gsap.to(o, { v: val, duration: .9, ease: 'power3.out', onUpdate: () => (el.textContent = Math.round(o.v)) });
-      });
-      const all = ['idle', ...m.exps];
-      keys.innerHTML = all.map((e, k) => `<button class="hotkey" data-exp="${e}"><img src="assets/vtuber/${m.id}/${e === 'idle' ? 'look-1-3' : 'exp-' + e}.webp" alt="" loading="lazy">${e.replace('-', ' ')}<kbd>${k}</kbd></button>`).join('');
-      if (!m.exps.length) keys.insertAdjacentHTML('beforeend', '<span class="mono" style="color:var(--muted);align-self:center">Idle-only rig · tracking demo</span>');
-      $$('.hotkey', keys).forEach(b => b.addEventListener('click', () => setExp(b.dataset.exp)));
-      if (hasGsap && !reduce) {
-        gsap.from($$('.hotkey', keys), { y: 16, opacity: 0, duration: .5, stagger: .04, ease: 'power3.out' });
-        gsap.fromTo('.model-name', { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: 'expo.out' });
-      }
-      setExp('idle');
-    };
-
-    $$('.model', list).forEach(b => b.addEventListener('click', () => load(+b.dataset.i)));
-
-    // keyboard hotkeys while the lab is on screen
-    document.addEventListener('keydown', e => {
-      if (!labVisible || !lb.hidden || e.target.closest('input, textarea')) return;
-      const m = VTUBERS[current], all = ['idle', ...m.exps];
-      const n = parseInt(e.key, 10);
-      if (!Number.isNaN(n) && n < all.length) setExp(all[n]);
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') load((current + (e.key === 'ArrowRight' ? 1 : -1) + VTUBERS.length) % VTUBERS.length);
-    });
-
-    // "face tracking" crosshair follows the pointer over the monitor
-    const view = $('.monitor-view'), cross = $('.track-cross'), xy = $('.track-xy');
-    view.addEventListener('pointermove', e => {
-      const r = view.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
-      cross.style.left = nx * 100 + '%'; cross.style.top = ny * 100 + '%';
-      xy.textContent = `X ${(nx * 2 - 1).toFixed(2)} · Y ${(1 - ny * 2).toFixed(2)}`;
-    });
-    view.addEventListener('pointerleave', () => { cross.style.left = '50%'; cross.style.top = '30%'; xy.textContent = 'X 0.00 · Y 0.00'; });
-
-    new IntersectionObserver(es => es.forEach(e => {
-      labVisible = e.isIntersecting;
-      const v = vids.find(x => x.classList.contains('is-on'));
-      if (current === null && labVisible) load(0);
-      else if (v) labVisible ? safePlay(v) : v.pause();
-    }), { threshold: .25 }).observe($('.lab'));
-  };
-
-  /* ───────── 3D horizontal scroll ───────── */
-  const initHorizontal = () => {
-    if (!hasGsap || reduce) return;
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 901px) and (hover: hover)', () => {
-      const track = $('.h-track');
-      const dist = () => track.scrollWidth - innerWidth;
-      const tween = gsap.to(track, {
-        x: () => -dist(), ease: 'none',
-        scrollTrigger: { trigger: '.threed', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1 }
-      });
-      $$('.h-img-in img').forEach(img => {
-        if (img.closest('.light')) return;
-        gsap.fromTo(img, { xPercent: -6, scale: 1.15 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.h-panel'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
-      });
-      return () => gsap.set(track, { clearProps: 'all' });
-    });
   };
 
   /* ───────── Phones ───────── */
@@ -598,7 +465,6 @@
       p.addEventListener('click', () => {
         if (p.classList.contains('is-loud')) { toPreview(p); safePlay(v); return; }
         phones.forEach(o => { if (o !== p && o.classList.contains('is-loud')) { toPreview(o); safePlay($('video', o)); } });
-        const ov = $('.obs-video'); if (!ov.muted) { ov.muted = true; setMuteUI(false); }
         v.src = p.dataset.full; v.dataset.mode = 'full'; v.muted = false; v.loop = false; v.currentTime = 0;
         p.classList.add('is-loud');
         $('.phone-sound', p).textContent = '🔊 playing · tap to mute';
@@ -614,47 +480,6 @@
       inView = e.isIntersecting;
       phones.forEach(p => { const v = $('video', p); if (inView) { ensureSrc(v); safePlay(v); } else { if (p.classList.contains('is-loud')) toPreview(p); v.pause(); } });
     }), { threshold: .3 }).observe($('.phones'));
-  };
-
-  /* ───────── OBS scene switcher ───────── */
-  let setMuteUI = () => {};
-  const initObs = () => {
-    const video = $('.obs-video'), name = $('.obs-scene-name'), wipe = $('.obs-wipe');
-    const scenes = $$('.scene'), bar = $('.obs-progress i'), mute = $('.obs-mute');
-    let idx = 0, inView = false, started = false;
-    if (hasGsap) gsap.set(wipe, { xPercent: -101, visibility: 'visible' });
-    setMuteUI = loud => { mute.setAttribute('aria-pressed', String(loud)); mute.textContent = loud ? '🔊 Mute' : '🔇 Unmute'; };
-    const srcOf = i => `assets/video/ov-${scenes[i].dataset.scene}.mp4`;
-    const go = (i, animate = true) => {
-      idx = (i + scenes.length) % scenes.length;
-      scenes.forEach((s, k) => { s.classList.toggle('is-active', k === idx); s.setAttribute('aria-selected', String(k === idx)); });
-      const swap = () => { video.src = srcOf(idx); video.poster = `assets/poster/ov-${scenes[idx].dataset.scene}.jpg`; name.textContent = scenes[idx].dataset.label; if (inView) safePlay(video); };
-      if (animate && hasGsap && !reduce) {
-        gsap.timeline()
-          .set(wipe, { xPercent: -101 })
-          .to(wipe, { xPercent: 0, duration: .32, ease: 'power3.in' })
-          .add(swap)
-          .to(wipe, { xPercent: 101, duration: .45, ease: 'power3.out', delay: .05 });
-      } else swap();
-    };
-    scenes.forEach((s, i) => s.addEventListener('click', () => go(i)));
-    video.addEventListener('ended', () => go(idx + 1));
-    video.addEventListener('timeupdate', () => { if (video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`; });
-    mute.addEventListener('click', () => {
-      video.muted = !video.muted; setMuteUI(!video.muted);
-      if (!video.muted) { resetPhones(); safePlay(video); }
-    });
-    document.addEventListener('keydown', e => {
-      if (!inView || !lb.hidden) return;
-      const m = /^F([1-4])$/.exec(e.key);
-      if (m) { e.preventDefault(); go(+m[1] - 1); }
-    });
-    new IntersectionObserver(es => es.forEach(e => {
-      inView = e.isIntersecting;
-      if (inView && !started) { started = true; go(0, false); }
-      else if (inView) safePlay(video);
-      else { video.pause(); if (!video.muted) { video.muted = true; setMuteUI(false); } }
-    }), { threshold: .3 }).observe($('.obs'));
   };
 
   /* ───────── Skills keyframes ───────── */
@@ -758,11 +583,8 @@
     initPreviews();
     initExplainerFilters();
     initLightbox();
-    initLab();
-    initHorizontal();
     initReveals();
     initPhones();
-    initObs();
     initSkills();
     initExp();
     initContact();
