@@ -467,6 +467,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .exp-item li::before { content: "◆"; position: absolute; left: 0; color: var(--key); font-size: 11px; top: 4px; }
 .langs { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); }
 .langs span { border: 1px solid var(--line-2); padding: 8px 14px; border-radius: 999px; text-transform: none; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; color: var(--muted); }
+.skill-tags span { border: 1px solid var(--line-2); padding: 7px 12px; border-radius: 999px; text-transform: none; }
 
 /* ───────── Contact ───────── */
 .contact { position: relative; padding: clamp(100px, 14vw, 200px) var(--gutter) 90px; background: var(--key); color: var(--key-ink); overflow: hidden; }
