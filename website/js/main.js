@@ -569,31 +569,32 @@
   };
 
   /* ───────── Boot ───────── */
+  const safe = fn => { try { fn(); } catch (err) { console.error(err); } };
   const boot = async () => {
-    clock();
-    initScroll();
+    safe(clock);
+    safe(initScroll);
     if (lenis) lenis.stop();
-    initAnchors();
-    initCursor();
-    initMagnetic();
-    initScramble();
-    initHero();
-    initReel();
-    initAbout();
-    initPreviews();
-    initExplainerFilters();
-    initLightbox();
-    initReveals();
-    initPhones();
-    initSkills();
-    initExp();
-    initContact();
-    initNav();
-    initTimeline();
+    safe(initAnchors);
+    safe(initCursor);
+    safe(initMagnetic);
+    safe(initScramble);
+    safe(initHero);
+    safe(initReel);
+    safe(initAbout);
+    safe(initPreviews);
+    safe(initExplainerFilters);
+    safe(initLightbox);
+    safe(initReveals);
+    safe(initPhones);
+    safe(initSkills);
+    safe(initExp);
+    safe(initContact);
+    safe(initNav);
+    safe(initTimeline);
     await preload();
     if (lenis) lenis.start();
     root.classList.add('is-ready');
-    heroIntro();
+    safe(heroIntro);
     if (hasGsap) {
       ScrollTrigger.refresh();
       window.addEventListener('load', () => ScrollTrigger.refresh());
