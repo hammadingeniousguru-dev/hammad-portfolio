@@ -24,7 +24,39 @@
     scene3: { src: 'assets/video/scene3.mp4', poster: 'assets/poster/scene3.jpg', cat: 'Motion Graphics · 00:15', title: 'Angie Hall — Feel the Rhythm',
       desc: 'Artist promo: an illustrated portrait framed by animated music notes and audio waveforms.' },
     rig3d: { src: 'assets/video/rig3d.mp4', poster: 'assets/poster/rig3d.jpg', cat: '3D · Blender · 00:45', title: 'Facial Rig Review — Eyes & Mouth',
-      desc: 'Viewport capture from Blender testing the eye and mouth controls of the anime character before final renders.' }
+      desc: 'Viewport capture from Blender testing the eye and mouth controls of the anime character before final renders.' },
+    blockbuster: { src: 'assets/video/ex-blockbuster.mp4', poster: 'assets/poster/ex-blockbuster.jpg', cat: "Video Essay · 05:24", title: "Blockbuster vs Netflix",
+      desc: "Long-form YouTube documentary on how Blockbuster turned down Netflix and went bankrupt — archival footage, newspaper headlines, AI-styled re-enactments and sound design cut into a five-minute story." },
+    genetic: { src: 'assets/video/ex-genetic.mp4', poster: 'assets/poster/ex-genetic.jpg', cat: "Character Explainer · 01:00", title: "How Genetic Diseases Happen",
+      desc: "A friendly 2D character walks viewers through DNA, mutations and inherited disease — illustrated characters, animated diagrams and a bright yellow-and-blue palette." },
+    tscm: { src: 'assets/video/ex-tscm.mp4', poster: 'assets/poster/ex-tscm.jpg', cat: "Character Explainer · 01:10", title: "GOS Systems — TSCM",
+      desc: "Explainer for a technical surveillance countermeasures firm: animated office scenes show the risk of espionage and how a sweep secures the boardroom." },
+    workhub: { src: 'assets/video/ex-workhub.mp4', poster: 'assets/poster/ex-workhub.jpg', cat: "Character Explainer · 00:41", title: "WorkHub — Corporate Explainer",
+      desc: "SaaS onboarding explainer: a search-bar open, flat characters, feature icons and a glitch-type sign-up CTA." },
+    gos: { src: 'assets/video/ex-gos.mp4', poster: 'assets/poster/ex-gos.jpg', cat: "Motion Explainer · 01:16", title: "GOS Systems — Brand Intro",
+      desc: "Icon-led motion explainer with kinetic captions introducing GOS Systems’ security services, ending on an animated logo reveal." },
+    forge3: { src: 'assets/video/ex-forge3.mp4', poster: 'assets/poster/ex-forge3.jpg', cat: "SaaS & Product · 00:32", title: "Forge3 — Web3 Launch",
+      desc: "Launch film for a Web3 freelance marketplace: dark UI screens, phone mock-ups and punchy kinetic type selling escrow payments and token mechanics." },
+    healthsync: { src: 'assets/video/ex-healthsync.mp4', poster: 'assets/poster/ex-healthsync.jpg', cat: "SaaS & Product · 00:35", title: "HealthSync",
+      desc: "Mixed-media SaaS promo for a healthcare platform — stock footage, cut-out people and app screens framed in clean green outlines, ending on a free-trial CTA." },
+    songslab: { src: 'assets/video/ex-songslab.mp4', poster: 'assets/poster/ex-songslab.jpg', cat: "SaaS & Product · 00:40", title: "SongSlab",
+      desc: "App walkthrough for a music-production platform: illustrated opener, then glowing UI panels animated through upload, lyrics and onboarding flows." },
+    twintone: { src: 'assets/video/ex-twintone.mp4', poster: 'assets/poster/ex-twintone.jpg', cat: "SaaS & Product · 00:29", title: "TwinTone",
+      desc: "Creator-tool product video with neon kinetic typography, stats and a three-step AI-avatar workflow." },
+    dokie: { src: 'assets/video/ex-dokie.mp4', poster: 'assets/poster/ex-dokie.jpg', cat: "VSL · 00:40", title: "Dokie — Investor Pitch VSL",
+      desc: "Video sales letter for an AI presentation tool: talking-head presenter cut with animated icons, UI screens and captions." },
+    editing: { src: 'assets/video/ex-editing.mp4', poster: 'assets/poster/ex-editing.jpg', cat: "Talking-Head Edit · 00:28", title: "Content Systems",
+      desc: "Fast-paced YouTube talking-head edit with zooms, animated captions, B-roll and earnings graphics." },
+    garvin: { src: 'assets/video/ex-garvin.mp4', poster: 'assets/poster/ex-garvin.jpg', cat: "YouTube Edit · 00:19", title: "World Cup Challenge",
+      desc: "Challenge-video edit for a football channel: animated flags, player cards, title graphics and SFX." },
+    willitpay: { src: 'assets/video/ex-willitpay.mp4', poster: 'assets/poster/ex-willitpay.jpg', cat: "Vertical Short · 00:26", title: "Will It Pay Off?", vertical: true,
+      desc: "Vertical finance short with word-by-word captions, punch-ins and graphic inserts — built for Reels, TikTok and Shorts." },
+    soccer: { src: 'assets/video/ex-soccer.mp4', poster: 'assets/poster/ex-soccer.jpg', cat: "Vertical Short · 00:23", title: "Football Shorts", vertical: true,
+      desc: "Vertical sports short with dynamic name captions and a fast cut to the action." },
+    graywood: { src: 'assets/video/ex-graywood.mp4', poster: 'assets/poster/ex-graywood.jpg', cat: "Animated Presentation · 00:46", title: "Graywood Films — Marketing Course",
+      desc: "4K animated course deck for a digital-marketing programme — branded slides with icon animation and smooth transitions." },
+    supplychain: { src: 'assets/video/ex-supplychain.mp4', poster: 'assets/poster/ex-supplychain.jpg', cat: "Animated Presentation · 01:10", title: "Gen AI in Supply Chains",
+      desc: "Corporate presentation turned into motion: diagrams, data visuals and slide transitions explaining AI-powered supply chain planning." }
   };
   const FILM_ORDER = Object.keys(FILMS);
 
@@ -314,7 +346,9 @@
       gsap.from(words, { yPercent: 115, rotation: 4, duration: 1.1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: t, start: 'top 85%' } });
     });
     $$('.section-intro, .chapter').forEach(el => gsap.from(el, { y: 24, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
-    gsap.from('.card', { y: 80, opacity: 0, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.work-grid', start: 'top 80%' } });
+    gsap.from('.work-grid .card', { y: 80, opacity: 0, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.work-grid', start: 'top 80%' } });
+    gsap.from('.ex-chip', { y: 20, opacity: 0, duration: .8, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: '.ex-filters', start: 'top 85%' } });
+    ScrollTrigger.batch('.ex-grid .card', { start: 'top 88%', once: true, onEnter: b => gsap.from(b, { y: 70, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out' }) });
     gsap.from('.phone', { y: 120, opacity: 0, rotation: (i) => [-6, 0, 6][i], duration: 1.2, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.phones', start: 'top 80%' } });
     gsap.from('.tool', { y: 60, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.tools', start: 'top 85%' } });
     gsap.from('.obs > *', { y: 60, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.obs', start: 'top 80%' } });
@@ -369,12 +403,28 @@
     });
   };
 
+  /* ───────── Explainer filters ───────── */
+  const initExplainerFilters = () => {
+    const chips = $$('.ex-chip'), cards = $$('.ex-grid .card');
+    if (!chips.length) return;
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach(c => { const on = c === chip; c.classList.toggle('is-active', on); c.setAttribute('aria-selected', on); });
+      $('.ex-grid').classList.toggle('is-filtered', f !== 'all');
+      const shown = [];
+      cards.forEach(card => { const show = f === 'all' || card.dataset.cat === f; card.hidden = !show; if (show) shown.push(card); });
+      if (hasGsap && !reduce) gsap.fromTo(shown, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .05, ease: 'expo.out', clearProps: 'transform,opacity' });
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }));
+  };
+
   /* ───────── Lightbox ───────── */
   const lb = $('.lightbox'), lbVideo = $('.lb-video');
-  let lbIndex = 0, lastFocus = null;
+  let lbIndex = 0, lastFocus = null, lbOrder = FILM_ORDER;
   const fillFilm = key => {
     const f = FILMS[key];
-    lbIndex = FILM_ORDER.indexOf(key);
+    lbIndex = lbOrder.indexOf(key);
+    lb.classList.toggle('vertical', !!f.vertical);
     lbVideo.poster = f.poster; lbVideo.src = f.src;
     $('.lb-cat').textContent = f.cat; $('.lb-title').textContent = f.title; $('.lb-desc').textContent = f.desc;
     safePlay(lbVideo);
@@ -382,6 +432,9 @@
   function openFilm(key) {
     if (!FILMS[key]) return;
     lastFocus = document.activeElement;
+    const sec = lastFocus && lastFocus.closest ? lastFocus.closest('section') : null;
+    const keys = sec ? $$('[data-open]', sec).filter(el => !el.hidden).map(el => el.dataset.open) : [];
+    lbOrder = keys.includes(key) ? keys : FILM_ORDER;
     lb.hidden = false;
     pauseBackground();
     fillFilm(key);
@@ -397,7 +450,7 @@
     const done = () => { lb.hidden = true; lbVideo.pause(); lbVideo.removeAttribute('src'); lbVideo.load(); if (lenis) lenis.start(); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); };
     if (hasGsap && !reduce) gsap.to('.lb-body', { y: 40, opacity: 0, duration: .3, ease: 'power2.in', onComplete: done }); else done();
   };
-  const stepFilm = d => fillFilm(FILM_ORDER[(lbIndex + d + FILM_ORDER.length) % FILM_ORDER.length]);
+  const stepFilm = d => fillFilm(lbOrder[(lbIndex + d + lbOrder.length) % lbOrder.length]);
   const initLightbox = () => {
     $('.lb-close').addEventListener('click', closeFilm);
     $('.lb-backdrop').addEventListener('click', closeFilm);
@@ -703,6 +756,7 @@
     initReel();
     initAbout();
     initPreviews();
+    initExplainerFilters();
     initLightbox();
     initLab();
     initHorizontal();
